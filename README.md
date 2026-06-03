@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# American Dream — Interactive Sales Deck
 
-## Getting Started
+> A browser-based, cinematic sales deck for American Dream Mall (East Rutherford, NJ) built with Next.js 16, Tailwind CSS v4, and Framer Motion.
 
-First, run the development server:
+## Tech Stack
+
+| Layer       | Technology                              |
+|-------------|----------------------------------------|
+| Framework   | Next.js 16 (App Router, JavaScript)     |
+| Styling     | Tailwind CSS v4 (CSS-first config)      |
+| Animation   | Framer Motion 11                        |
+| Icons       | Lucide React                            |
+| Fonts       | Google Fonts via `next/font/google`     |
+| Deployment  | Vercel                                  |
+
+### Fonts
+- **Playfair Display** — headlines (`font-display`)
+- **DM Sans** — body copy (`font-body`)
+- **Bebas Neue** — stat numbers (`font-stat`)
+
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Folder Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+  layout.js          # Root layout + font loading + metadata
+  page.js            # Main page — renders all sections
+  globals.css        # Tailwind v4 @theme config + global styles
+components/
+  Nav.jsx            # Sticky nav + side dot nav + mobile drawer
+  Hero.jsx           # Opening cinematic section
+  Property.jsx       # Scale stats + location + SVG map
+  Retail.jsx         # Brand grid + leasing paths
+  Luxury.jsx         # Luxury wing with gold treatment
+  Dining.jsx         # 5 dining category cards
+  Attractions.jsx    # Tabbed attractions (dynamic import)
+  Events.jsx         # Events platform section
+  Venues.jsx         # 3 venue cards with hover effects
+  CTA.jsx            # 3-path closing CTA + footer
+  Modal.jsx          # Reusable contact modal
+  ui/
+    StatCounter.jsx  # Animated number counter
+    SectionReveal.jsx# Scroll-triggered fade-up wrapper
+    ProgressBar.jsx  # Top reading progress bar
+```
 
-## Learn More
+## Design Decisions
 
-To learn more about Next.js, take a look at the following resources:
+- **Tailwind CSS v4** — This project uses v4's CSS-first configuration (`@theme {}` blocks in `globals.css`) rather than `tailwind.config.js`. Brand colors and custom fonts are registered as CSS custom properties.
+- **Dynamic imports** — `Attractions` and `ProgressBar` are dynamically imported with `ssr: false` to reduce initial bundle size and avoid SSR hydration mismatches with Framer Motion.
+- **No `tailwind.config.js`** — Not needed for Tailwind v4; all theme extensions live in `globals.css`.
+- **CSS variables for fonts** — All three Google Fonts are loaded with `variable` option and applied as CSS custom properties, allowing Tailwind utility classes (`font-display`, `font-body`, `font-stat`) to reference them.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## AI Tools Used
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Antigravity (Google DeepMind) — code generation
 
-## Deploy on Vercel
+## What I'd Improve With More Time
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Real imagery via `next/image` (currently using emoji + CSS gradient placeholders)
+- Backend form submission (Resend / SendGrid integration)
+- Page transition animations between anchor sections
+- Analytics integration (Vercel Analytics / PostHog)
+- A/B testing on CTA copy

@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // Vercel-ready: no additional config needed for standard deployments
   reactCompiler: true,
-};
+}
 
-export default nextConfig;
+export default nextConfig
