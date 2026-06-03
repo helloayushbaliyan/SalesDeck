@@ -15,10 +15,30 @@ const NAV_SECTIONS = [
   { id: 'cta',        label: 'Contact' },
 ]
 
-export default function Nav() {
+export default function Nav({ prospect }) {
   const [scrolled, setScrolled]         = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
   const [mobileOpen, setMobileOpen]     = useState(false)
+
+  // Get only visible sections for current prospect type
+  const getVisibleNavSections = () => {
+    if (!prospect) return NAV_SECTIONS
+    return NAV_SECTIONS.filter(({ id }) => {
+      if (id === 'hero' || id === 'cta') return true
+      switch (prospect.id) {
+        case 'retailer':
+          return ['property', 'retail', 'luxury', 'dining'].includes(id)
+        case 'sponsor':
+          return ['property', 'attractions', 'events'].includes(id)
+        case 'event':
+          return ['attractions', 'events', 'venues'].includes(id)
+        default:
+          return true
+      }
+    })
+  }
+
+  const visibleSections = getVisibleNavSections()
 
   // Detect scroll to toggle nav background
   useEffect(() => {
@@ -29,7 +49,7 @@ export default function Nav() {
 
   // Track active section via IntersectionObserver
   useEffect(() => {
-    const observers = NAV_SECTIONS.map(({ id }) => {
+    const observers = visibleSections.map(({ id }) => {
       const el = document.getElementById(id)
       if (!el) return null
       const obs = new IntersectionObserver(
@@ -43,7 +63,7 @@ export default function Nav() {
     }).filter(Boolean)
 
     return () => observers.forEach((o) => o.disconnect())
-  }, [])
+  }, [prospect, visibleSections])
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -67,14 +87,24 @@ export default function Nav() {
           {/* Logo */}
           <button
             onClick={() => scrollTo('hero')}
-            className="font-display text-xl font-bold tracking-widest text-white hover:text-gold transition-colors"
+            className="flex flex-col items-start text-left"
           >
-            AMERICAN <span className="text-gold">DREAM</span>
+            <span className="font-display text-xl font-bold tracking-widest text-white leading-none">
+              AMERICAN <span className="text-gold">DREAM</span>
+            </span>
+            {prospect && (
+              <span 
+                className="text-[8px] tracking-[0.2em] font-body font-semibold uppercase mt-1 leading-none"
+                style={{ color: prospect.color }}
+              >
+                {prospect.title} DECK
+              </span>
+            )}
           </button>
 
           {/* Desktop nav links */}
           <div className="hidden lg:flex items-center gap-1">
-            {NAV_SECTIONS.slice(1, -1).map(({ id, label }) => (
+            {visibleSections.slice(1, -1).map(({ id, label }) => (
               <button
                 key={id}
                 onClick={() => scrollTo(id)}
@@ -110,7 +140,7 @@ export default function Nav() {
 
       {/* ── Side Dot Navigation (desktop) ── */}
       <div className="fixed right-6 top-1/2 -translate-y-1/2 z-[100] hidden lg:flex flex-col gap-3">
-        {NAV_SECTIONS.map(({ id, label }) => (
+        {visibleSections.map(({ id, label }) => (
           <button
             key={id}
             onClick={() => scrollTo(id)}
@@ -161,7 +191,7 @@ export default function Nav() {
                 Navigation
               </p>
               <nav className="flex flex-col gap-1">
-                {NAV_SECTIONS.map(({ id, label }) => (
+                {visibleSections.map(({ id, label }) => (
                   <button
                     key={id}
                     onClick={() => scrollTo(id)}

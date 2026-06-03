@@ -1,13 +1,15 @@
 'use client'
 import StatCounter from './ui/StatCounter'
+import RadialStat from './ui/RadialStat'
 import SectionReveal from './ui/SectionReveal'
+import TiltCard from './ui/TiltCard'
 import { motion } from 'framer-motion'
 
-const STATS = [
-  { value: 3000000, suffix: '', prefix: '', label: 'Total Square Feet', note: 'Under one roof' },
-  { value: 40,      suffix: 'M+',prefix: '', label: 'Annual Visitors',   note: 'And growing' },
-  { value: 500,     suffix: '+', prefix: '', label: 'Brands & Tenants',  note: 'World-class lineup' },
-  { value: 5,       suffix: 'B', prefix: '$',label: 'Total Investment',  note: 'In infrastructure' },
+const RADIAL_STATS = [
+  { value: 3,   max: 5,   prefix: '',  suffix: 'M',  sublabel: 'Total Square Feet',  color: '#C9A84C' },
+  { value: 40,  max: 50,  prefix: '',  suffix: 'M+', sublabel: 'Annual Visitors',    color: '#00B4D8' },
+  { value: 500, max: 600, prefix: '',  suffix: '+',  sublabel: 'Brands & Tenants',   color: '#7B2FBE' },
+  { value: 5,   max: 6,   prefix: '$', suffix: 'B',  sublabel: 'Total Investment',   color: '#2D6A4F' },
 ]
 
 const DEMOGRAPHICS = [
@@ -16,7 +18,7 @@ const DEMOGRAPHICS = [
   { label: 'Tourism',    value: 'International Draw' },
 ]
 
-export default function Property() {
+export default function Property({ prospect }) {
   return (
     <section
       id="property"
@@ -33,18 +35,34 @@ export default function Property() {
           </h2>
         </SectionReveal>
 
-        {/* Stats grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
-          {STATS.map((s, i) => (
-            <SectionReveal key={s.label} delay={i * 0.1}>
-              <div className="glass-card p-8 text-center group hover:border-gold/40 transition-all duration-500">
-                <StatCounter value={s.value} suffix={s.suffix} prefix={s.prefix} className="text-5xl lg:text-6xl" />
-                <p className="mt-4 text-white font-display text-lg font-semibold">{s.label}</p>
-                <p className="mt-1 text-white/40 text-sm font-body">{s.note}</p>
-              </div>
-            </SectionReveal>
-          ))}
-        </div>
+        {/* Radial stat rings */}
+        <SectionReveal delay={0.1}>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
+            {RADIAL_STATS.map((s) => (
+              <TiltCard key={s.sublabel} className="h-full rounded-2xl" intensity={8}>
+                <div 
+                  className="glass-card h-full p-8 rounded-2xl flex flex-col items-center justify-center relative overflow-hidden bg-dream-card border transition-all duration-500 hover:scale-[1.03] group"
+                  style={{ borderColor: 'rgba(255, 255, 255, 0.05)' }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = `${s.color}40`
+                    e.currentTarget.style.boxShadow = `0 0 30px ${s.color}10`
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.05)'
+                    e.currentTarget.style.boxShadow = 'none'
+                  }}
+                >
+                  {/* Glowing background light on hover */}
+                  <div 
+                    className="absolute -bottom-10 -right-10 w-24 h-24 rounded-full blur-2xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none"
+                    style={{ backgroundColor: s.color }}
+                  />
+                  <RadialStat {...s} />
+                </div>
+              </TiltCard>
+            ))}
+          </div>
+        </SectionReveal>
 
         {/* 2-col layout: Location + Map */}
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">

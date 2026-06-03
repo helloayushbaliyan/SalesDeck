@@ -37,7 +37,14 @@
 
 /* ── Base styles ── */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto !important;
+}
+
+/* Hide default cursor on desktop (fine pointers) to let the custom gold cursor shine */
+@media (pointer: fine) {
+  body, a, button, [role="button"], select {
+    cursor: none !important;
+  }
 }
 
 body {

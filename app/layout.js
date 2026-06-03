@@ -1,4 +1,6 @@
 import { Playfair_Display, DM_Sans, Bebas_Neue } from 'next/font/google'
+import SmoothScroll from '@/components/ui/SmoothScroll'
+import CustomCursor from '@/components/ui/CustomCursor'
 import './globals.css'
 
 /** Playfair Display — variable font, no weight needed */
@@ -49,8 +51,12 @@ export default function RootLayout({ children }) {
       className={`${playfair.variable} ${dmSans.variable} ${bebasNeue.variable} antialiased`}
     >
       <body className="bg-dream-black text-white font-body min-h-screen">
-        {children}
+        <SmoothScroll>
+          <CustomCursor />
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   )
 }
+

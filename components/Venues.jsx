@@ -1,6 +1,7 @@
 'use client'
 import { motion } from 'framer-motion'
 import SectionReveal from './ui/SectionReveal'
+import TiltCard from './ui/TiltCard'
 
 const VENUES = [
   {
@@ -63,9 +64,8 @@ export default function Venues({ onOpenModal }) {
         <div className="grid lg:grid-cols-3 gap-8">
           {VENUES.map((venue, i) => (
             <SectionReveal key={venue.name} delay={i * 0.15}>
-              <motion.div
-                whileHover={{ y: -8, scale: 1.01 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+              <TiltCard className="h-full rounded-2xl">
+              <div
                 className={`relative h-full rounded-2xl border overflow-hidden bg-dream-card flex flex-col`}
                 style={{ borderColor: `${venue.accent}25` }}
               >
@@ -116,7 +116,8 @@ export default function Venues({ onOpenModal }) {
                     Inquire About This Venue →
                   </button>
                 </div>
-              </motion.div>
+              </div>
+              </TiltCard>
             </SectionReveal>
           ))}
         </div>
